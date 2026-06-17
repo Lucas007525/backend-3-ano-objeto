@@ -22,7 +22,25 @@ e avisa o motorista na tela que o limite da via foi atingido.
     <p id="msgLimite" style="color: orange;"></p>
 
     <script>
-        
+        const veiculo = {
+            velocidede: 0 ,
+            limiteMaximo: 60,
+            acelerar: function(){
+                if(this.velocidade + 20 <= this.limiteMaximo){
+                    this.velocidede += 20;
+                    return"";
+                }else{
+                    this.velocidede = this.limiteMaximo;
+                    return "aviso: limite de 60km/h de  via atingido";
+                }
+            }
+        };
+        function correr (){
+            let msg= veiculo.acelerar();
+            document.getElementById("txtVel").innerText = veiculo.velocidede;
+            document.getElementById("msgLimite").innerText =msg;
+        }
+
     </script>
 </body>
 </html>
